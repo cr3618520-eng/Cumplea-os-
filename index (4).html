@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Fernanda</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:
+linear-gradient(rgba(255,240,245,.45),rgba(255,240,245,.45)),
+url('https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=1974&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* BRILLOS */
+
+.brillo{
+position:absolute;
+font-size:22px;
+animation:parpadeo 2s infinite;
+color:white;
+z-index:1;
+}
+
+@keyframes parpadeo{
+50%{
+opacity:.3;
+}
+}
+
+/* GLOBOS */
+
+.globo{
+position:absolute;
+bottom:-150px;
+font-size:55px;
+animation:subir linear infinite;
+z-index:1;
+}
+
+.g1{left:5%;animation-duration:12s;}
+.g2{left:20%;animation-duration:15s;}
+.g3{left:40%;animation-duration:10s;}
+.g4{left:65%;animation-duration:14s;}
+.g5{left:85%;animation-duration:11s;}
+
+@keyframes subir{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-130vh);
+opacity:0;
+}
+}
+
+/* SOBRE */
+
+#sobre{
+position:absolute;
+width:360px;
+height:230px;
+z-index:5;
+animation:entrada 2s ease;
+}
+
+.base{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(145deg,#ffbdd2,#ff9ebf);
+border-radius:0 0 25px 25px;
+box-shadow:
+0 15px 35px rgba(0,0,0,.35),
+0 0 25px rgba(255,255,255,.25);
+}
+
+.tapa{
+position:absolute;
+width:0;
+height:0;
+border-left:180px solid transparent;
+border-right:180px solid transparent;
+border-top:120px solid #ff89b0;
+transform-origin:top;
+transition:2s;
+z-index:10;
+}
+
+.abrir .tapa{
+transform:rotateX(180deg);
+}
+
+/* MARIPOSAS GRANDES */
+
+.mariposa{
+position:absolute;
+width:90px;
+height:90px;
+opacity:0;
+z-index:20;
+pointer-events:none;
+}
+
+/* ALAS */
+
+.mariposa::before,
+.mariposa::after{
+content:'';
+position:absolute;
+width:45px;
+height:65px;
+background:linear-gradient(145deg,#ff9de2,#c77dff);
+border-radius:60% 60% 45% 45%;
+top:10px;
+box-shadow:
+0 0 15px rgba(255,255,255,.9),
+0 0 25px rgba(255,182,255,.7);
+}
+
+/* ALA IZQ */
+
+.mariposa::before{
+left:0;
+transform-origin:right center;
+animation:alaIzq .12s infinite alternate ease-in-out;
+}
+
+/* ALA DER */
+
+.mariposa::after{
+right:0;
+transform:scaleX(-1);
+transform-origin:left center;
+animation:alaDer .12s infinite alternate ease-in-out;
+}
+
+/* CUERPO */
+
+.mariposa span{
+position:absolute;
+left:50%;
+top:10px;
+width:8px;
+height:60px;
+background:#2c1a38;
+border-radius:20px;
+transform:translateX(-50%);
+z-index:5;
+}
+
+/* ALETEO REAL */
+
+@keyframes alaIzq{
+from{
+transform:rotate(-25deg);
+}
+to{
+transform:rotate(45deg);
+}
+}
+
+@keyframes alaDer{
+from{
+transform:scaleX(-1) rotate(-25deg);
+}
+to{
+transform:scaleX(-1) rotate(45deg);
+}
+}
+
+/* VUELOS DIFERENTES */
+
+@keyframes vuelo1{
+0%{
+transform:translate(0,0) scale(.2);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translate(-750px,-500px) rotate(25deg);
+opacity:0;
+}
+}
+
+@keyframes vuelo2{
+0%{
+transform:translate(0,0) scale(.2);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translate(700px,-450px) rotate(-35deg);
+opacity:0;
+}
+}
+
+@keyframes vuelo3{
+0%{
+transform:translate(0,0) scale(.2);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translate(-500px,350px) rotate(40deg);
+opacity:0;
+}
+}
+
+@keyframes vuelo4{
+0%{
+transform:translate(0,0) scale(.2);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translate(650px,300px) rotate(-40deg);
+opacity:0;
+}
+}
+
+/* CONTENIDO */
+
+#contenido{
+position:absolute;
+text-align:center;
+opacity:0;
+transition:2s;
+width:90%;
+max-width:950px;
+z-index:15;
+}
+
+.mostrar{
+opacity:1 !important;
+}
+
+/* TITULO */
+
+.titulo{
+font-size:72px;
+color:white;
+text-shadow:
+0 0 10px #ff69b4,
+0 0 20px #ff69b4,
+0 0 40px #ff69b4;
+margin-bottom:25px;
+animation:latido 2s infinite;
+}
+
+@keyframes latido{
+50%{
+transform:scale(1.03);
+}
+}
+
+/* PASTEL */
+
+.pastel{
+position:relative;
+margin:auto;
+width:260px;
+height:150px;
+background:linear-gradient(#ffb6d9,#ff8fc0);
+border-radius:25px;
+margin-bottom:35px;
+box-shadow:
+0 0 30px rgba(255,255,255,.45),
+0 15px 25px rgba(0,0,0,.25);
+border:5px solid white;
+}
+
+.pastel::before{
+content:'';
+position:absolute;
+top:38px;
+left:0;
+width:100%;
+height:22px;
+background:white;
+opacity:.6;
+}
+
+.pastel::after{
+content:'';
+position:absolute;
+bottom:20px;
+left:0;
+width:100%;
+height:15px;
+background:#ff5f9e;
+opacity:.7;
+}
+
+/* VELAS */
+
+.vela{
+position:absolute;
+width:14px;
+height:50px;
+background:white;
+top:-40px;
+border-radius:5px;
+}
+
+.v1{left:40px;}
+.v2{left:90px;}
+.v3{left:140px;}
+.v4{left:190px;}
+
+.fuego{
+position:absolute;
+width:16px;
+height:28px;
+background:gold;
+border-radius:50%;
+top:-22px;
+left:-1px;
+animation:fuego .2s infinite alternate;
+box-shadow:
+0 0 10px orange,
+0 0 20px gold;
+}
+
+@keyframes fuego{
+from{
+transform:scaleY(1);
+}
+to{
+transform:scaleY(1.4) rotate(3deg);
+}
+}
+
+/* MENSAJE */
+
+#mensaje{
+background:
+linear-gradient(rgba(255,255,255,.93),rgba(255,245,250,.93));
+
+padding:35px;
+
+border-radius:35px;
+
+font-size:20px;
+
+line-height:1.9;
+
+color:#555;
+
+min-height:260px;
+
+white-space:pre-line;
+
+box-shadow:
+0 0 25px rgba(255,255,255,.35),
+0 15px 35px rgba(0,0,0,.25);
+
+border:3px solid rgba(255,255,255,.7);
+
+backdrop-filter:blur(10px);
+
+position:relative;
+
+overflow:hidden;
+}
+
+/* FLORES */
+
+#mensaje::before{
+content:'🌸';
+position:absolute;
+top:12px;
+left:18px;
+font-size:35px;
+}
+
+#mensaje::after{
+content:'🌷';
+position:absolute;
+bottom:12px;
+right:18px;
+font-size:35px;
+}
+
+@keyframes entrada{
+from{
+opacity:0;
+transform:scale(.7);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BRILLOS -->
+
+<div class="brillo" style="top:10%;left:15%;">✨</div>
+<div class="brillo" style="top:20%;right:20%;">✨</div>
+<div class="brillo" style="bottom:15%;left:25%;">✨</div>
+<div class="brillo" style="bottom:25%;right:18%;">✨</div>
+
+<!-- GLOBOS -->
+
+<div class="globo g1">🎈</div>
+<div class="globo g2">🎈</div>
+<div class="globo g3">🎈</div>
+<div class="globo g4">🎈</div>
+<div class="globo g5">🎈</div>
+
+<!-- SOBRE -->
+
+<div id="sobre">
+
+<div class="tapa"></div>
+<div class="base"></div>
+
+</div>
+
+<!-- MARIPOSAS -->
+
+<div class="mariposa" id="b1"><span></span></div>
+<div class="mariposa" id="b2"><span></span></div>
+<div class="mariposa" id="b3"><span></span></div>
+<div class="mariposa" id="b4"><span></span></div>
+
+<!-- CONTENIDO -->
+
+<div id="contenido">
+
+<div class="titulo">
+🎂 Feliz Cumpleaños 🎂
+</div>
+
+<div class="pastel">
+
+<div class="vela v1"><div class="fuego"></div></div>
+<div class="vela v2"><div class="fuego"></div></div>
+<div class="vela v3"><div class="fuego"></div></div>
+<div class="vela v4"><div class="fuego"></div></div>
+
+</div>
+
+<div id="mensaje"></div>
+
+</div>
+
+<script>
+
+const texto = `🎂 Happy birthday to you dear Fernanda, happy birthday to you. ✨
+
+O como es en tu Perú, feliz cumpleaños. Espero que hoy te la pases genial en tu mero día y que puedas cumplir todas tus metas e ilusiones en la vida. Sé que vienen cosas muy buenas para ti y yo quisiera seguir acompañándote, si se puede.
+
+Solo quiero que sepas que aquí hay alguien que se preocupa por ti, por si algún día llegas a sentir que nadie lo hace. Eres una persona muy gentil y espero que nunca cambies nada de ti por opiniones externas, porque entonces ya no serías tú. ✨️
+
+Espero de todo corazón que hoy disfrutes el presente y olvides por un momento las cargas del futuro. Mereces pasar un día bonito y especial. 🎈
+
+Feliz cumpleaños, Mavis. 🎂
+Con sinceridad y cariño: Ruox 💫`;
+
+/* ABRIR CARTA */
+
+setTimeout(function(){
+
+document.getElementById('sobre').classList.add('abrir');
+
+/* MARIPOSAS JUSTO AL ABRIR */
+
+const b1=document.getElementById('b1');
+const b2=document.getElementById('b2');
+const b3=document.getElementById('b3');
+const b4=document.getElementById('b4');
+
+[b1,b2,b3,b4].forEach(function(b){
+b.style.left='50%';
+b.style.top='50%';
+b.style.opacity='1';
+});
+
+b1.style.animation='vuelo1 5s forwards';
+b2.style.animation='vuelo2 5s forwards';
+b3.style.animation='vuelo3 5s forwards';
+b4.style.animation='vuelo4 5s forwards';
+
+},1500);
+
+/* MOSTRAR CONTENIDO */
+
+setTimeout(function(){
+
+document.getElementById('sobre').style.display='none';
+
+document.getElementById('contenido').classList.add('mostrar');
+
+escribir();
+
+},6500);
+
+function escribir(){
+
+let i=0;
+
+function maquina(){
+
+if(i < texto.length){
+
+document.getElementById('mensaje').innerHTML += texto.charAt(i);
+
+i++;
+
+setTimeout(maquina,32);
+
+}
+
+}
+
+maquina();
+
+}
+
+</script>
+
+</body>
+</html>
